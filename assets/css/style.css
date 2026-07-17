@@ -1,0 +1,244 @@
+:root {
+  --evs-navy: #12253E;
+  --evs-navy-dark: #0B1A2C;
+  --evs-accent: #C4501E;
+  --evs-line: #DDE2E6;
+  --evs-bg: #F4F6F8;
+}
+
+body {
+  background: var(--evs-bg);
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1C2733;
+}
+
+/* ---------- Login ---------- */
+.login-body {
+  min-height: 100vh;
+  background: var(--evs-navy);
+}
+.login-card {
+  background: #fff;
+  width: 100%;
+  max-width: 380px;
+  padding: 2.25rem;
+  border-radius: 6px;
+  border-top: 3px solid var(--evs-accent);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+
+/* ---------- App shell ---------- */
+.app-shell { min-height: 100vh; }
+
+.app-sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--evs-navy);
+  color: #fff;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+}
+.app-brand { padding: 1.5rem 1.25rem 1rem; }
+.app-brand-name { font-size: 1.25rem; font-weight: 700; color: #fff; letter-spacing: .02em; }
+.app-brand-sub { font-size: .75rem; color: #93A3B5; }
+
+.app-nav { padding: .5rem .75rem; }
+.app-nav-link {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .6rem .85rem;
+  border-radius: 5px;
+  color: #C4CCD6;
+  text-decoration: none;
+  font-size: .9rem;
+  margin-bottom: .15rem;
+}
+.app-nav-link i { font-size: 1rem; width: 1.1rem; text-align: center; }
+.app-nav-link:hover { background: rgba(255,255,255,.06); color: #fff; }
+.app-nav-link.active { background: var(--evs-accent); color: #fff; font-weight: 600; }
+
+.app-main { min-width: 0; }
+.app-topbar {
+  height: 60px;
+  background: #fff;
+  border-bottom: 1px solid var(--evs-line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.app-content { max-width: 1280px; }
+
+/* ---------- Cards / tables ---------- */
+.stat-card {
+  background: #fff;
+  border: 1px solid var(--evs-line);
+  border-top: 3px solid var(--evs-accent);
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  height: 100%;
+}
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .3rem;
+}
+.stat-icon {
+  font-size: .95rem;
+  color: var(--evs-accent);
+}
+.stat-card .stat-label {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #6B7785;
+  font-weight: 600;
+}
+.stat-card .stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: .15rem;
+  font-variant-numeric: tabular-nums;
+}
+.stat-card .stat-sub {
+  font-size: .74rem;
+  color: #8B94A0;
+  margin-top: .25rem;
+}
+.stat-card.stat-good .stat-value { color: #1E7A4C; }
+.stat-card.stat-bad .stat-value { color: #B23A32; }
+
+/* ---------- Dashboard welcome banner ---------- */
+.dash-welcome {
+  background: var(--evs-navy);
+  color: #fff;
+  border-radius: 6px;
+  padding: 1.5rem 1.75rem;
+}
+.dash-welcome-title { font-size: 1.15rem; font-weight: 700; }
+.dash-welcome-date { font-size: .82rem; color: #93A3B5; margin-top: .15rem; }
+.dash-welcome .btn-outline-dark { color: #fff; border-color: rgba(255,255,255,.35); }
+.dash-welcome .btn-outline-dark:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.5); color: #fff; }
+
+.card-panel {
+  background: #fff;
+  border: 1px solid var(--evs-line);
+  border-radius: 4px;
+}
+.card-panel-header {
+  padding: .85rem 1.1rem;
+  border-bottom: 1px solid var(--evs-line);
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #6B7785;
+}
+
+.table-serial { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.badge-status-in_stock, .badge-status-active, .badge-status-paid, .badge-status-present { background: #E4F4EC; color: #1E7A4C; }
+.badge-status-sold, .badge-status-completed, .badge-status-inactive { background: #E9ECEF; color: #565F6A; }
+.badge-status-pending, .badge-status-half_day, .badge-status-leave { background: #FCF1DC; color: #93650E; }
+.badge-status-overdue, .badge-status-defaulted, .badge-status-absent { background: #FBE7E5; color: #B23A32; }
+
+.badge-status-in_stock, .badge-status-active, .badge-status-paid, .badge-status-present,
+.badge-status-sold, .badge-status-completed, .badge-status-inactive,
+.badge-status-pending, .badge-status-half_day, .badge-status-leave,
+.badge-status-overdue, .badge-status-defaulted, .badge-status-absent {
+  display: inline-block;
+  padding: .2rem .55rem;
+  border-radius: 3px;
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.required-star { color: var(--evs-accent); }
+
+/* ---------- Attendance calendar ---------- */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.calendar-head {
+  text-align: center;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #6B7785;
+  padding-bottom: 4px;
+}
+.calendar-cell {
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--evs-line);
+  border-radius: 4px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px;
+}
+.calendar-cell-empty { background: transparent; border-color: transparent; }
+.attendance-cell { cursor: pointer; }
+.attendance-cell:hover { border-color: var(--evs-accent); }
+.calendar-day-num { font-size: .82rem; font-weight: 600; }
+.calendar-day-status { font-size: .62rem; text-transform: capitalize; color: #6B7785; }
+.calendar-status-present { background: #E4F4EC; }
+.calendar-status-present .calendar-day-status { color: #1E7A4C; }
+.calendar-status-absent { background: #FBE7E5; }
+.calendar-status-absent .calendar-day-status { color: #B23A32; }
+.calendar-status-leave { background: #FCF1DC; }
+.calendar-status-leave .calendar-day-status { color: #93650E; }
+.calendar-status-half_day { background: #E7EEFA; }
+.calendar-status-half_day .calendar-day-status { color: #2A5DAB; }
+
+/* ---------- Language switch ---------- */
+.lang-switch {
+  display: flex;
+  border: 1px solid var(--evs-line);
+  border-radius: 20px;
+  overflow: hidden;
+  font-size: .75rem;
+  font-weight: 600;
+}
+.lang-switch a {
+  padding: .3rem .75rem;
+  color: #6B7785;
+  text-decoration: none;
+}
+.lang-switch a.active {
+  background: var(--evs-navy);
+  color: #fff;
+}
+
+/* ---------- RTL / Urdu ---------- */
+body.lang-ur {
+  font-family: 'Noto Nastaliq Urdu', 'Segoe UI', sans-serif;
+  line-height: 2.1;
+}
+body.lang-ur .app-brand-name,
+body.lang-ur h1, body.lang-ur h2, body.lang-ur h3,
+body.lang-ur .card-panel-header, body.lang-ur .stat-label,
+body.lang-ur .app-nav-link, body.lang-ur .btn, body.lang-ur label,
+body.lang-ur .form-label {
+  font-family: 'Noto Nastaliq Urdu', 'Segoe UI', sans-serif;
+}
+/* Numbers, codes and dates always stay left-to-right for readability */
+body.lang-ur .table-serial,
+body.lang-ur .mono-num,
+body.lang-ur .stat-value {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+body.lang-ur .app-sidebar { text-align: right; }
+body.lang-ur .app-nav-link { flex-direction: row-reverse; }
+body.lang-ur .text-end { text-align: left !important; }
+body.lang-ur .text-start { text-align: right !important; }
